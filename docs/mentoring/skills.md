@@ -68,10 +68,11 @@ A level moves only with evidence: a commit, an issue, or a checkpoint from a dat
 
 | Skill | Level | Evidence | Notes |
 |---|---|---|---|
-| JavaScript fundamentals | guided | Eloquent JavaScript labs, 2026-12-03 baseline | Rejection skipping code after `await` correct; closures over render-time state not yet connected |
+| JavaScript fundamentals | guided | Eloquent JavaScript labs, 2026-12-03 baseline | Rejection skipping code after `await` correct; reasoned correctly about captured values |
 | TypeScript types and interfaces | guided | `models/` | |
 | Components and props | guided | `WorkItemsList`, report view | |
-| State and effects | guided | `App.tsx`, 2026-12-03 baseline | Saw the concurrent-update race but not the stale closure behind the updater function. Effects, mount/unmount, cleanup, and StrictMode double-run unclear; parked for Frontend phase |
+| State and updates (`useState`, updater functions) | exposed | `App.tsx`, 2026-12-03 baseline | Explained the concurrent-update race; "stale closure" was a new term. Lowered from guided by self-assessment |
+| Effects and component lifecycle | exposed | `App.tsx`, 2026-12-03 baseline | Effects, mount/unmount, cleanup, and StrictMode double-run unclear; parked for Frontend phase. Lowered from guided by self-assessment |
 | Forms and controlled inputs | guided | `CreateWorkItemForm` | |
 | Fetching, loading, and error states | guided | `api/`, 2026-12-03 baseline | Couldn't trace a failed create to the form's alert from memory |
 | Vitest and Testing Library | guided | Component tests | |
