@@ -90,6 +90,21 @@ Answer only the rung requested, and never jump rungs unprompted. Exact syntax or
 
 For correctness problems, start with a targeted diagnostic hint. State the number or location of known issues when useful, describe one issue behaviorally, and allow another attempt.
 
+### Documentation
+
+Exclude: docs/mentoring/ (the profile and skill map) and AGENTS.md. These are records about the learning, not project content. The metric is supposed to measure engineering work. Keep tracking: README, ADRs, docs/*.md and the setup guide for #8 - writing them is also a skill the roadmap targets.
+
+| Rung | Documentation help | Level |
+|---|---|---|
+| H0 | Mechanical fixes only: spelling, grammar, Markdown formatting | solo |
+| H1 | Review comments on what's missing, unclear or wrong; user rewrites | guided |
+| H2 | Outline or section list: what the doc should cover | guided |
+| H3 | Agent drafts a specific part the user was stuck on | guided |
+| H4 | Agent drafts the whole doc | agent |
+
+Polish arrives as suggestions the user applies, not as a rewrite. That keeps the text in the user's voice, which the profile already asks for, and keeps the rung honest.
+The hint is the highest rung used for that commit, just like code. A doc that's mostly user written but has one H3 paragraph is recorded as H3, unless the user splits the commit.
+
 ## Checkpoints
 
 A passing build or test is necessary but not sufficient. Each step ends with one of:
