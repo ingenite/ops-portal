@@ -164,7 +164,9 @@ Hint: H0 | H1 | H2 | H3 | H4
 - `agent`: H4 solutions or agent-authored content.
 - `Hint` is the highest rung used for the work in that commit.
 
-When a commit mixes levels, split it or record the highest level. Squash merges keep only the final message, so the trailers belong in the squash commit message.
+When a commit mixes levels, split it or record the highest level.
+
+Merge pull requests with rebase and merge, so each commit reaches `main` with its own trailers. Before opening a pull request, fold fixup commits (typos, review tweaks) into the commit they fix, so each remaining commit is one complete change. Don't squash merge: it collapses a pull request to its highest level and loses the per-commit detail the metrics depend on.
 
 Measure at each sprint retro:
 
@@ -174,7 +176,7 @@ Measure at each sprint retro:
 | Solo share | Lines changed in `solo` commits ÷ all lines changed | Rising sprint over sprint |
 | Average hint | Mean `Hint` rung across the sprint's commits | Falling sprint over sprint |
 
-Exclude `excluded` commits from all three metrics. Exclude generated files from line counts: EF Core `*.Designer.cs` and model snapshots, and `package-lock.json`. Lines changed is a proxy; deletions and moves count the same as new code.
+Exclude `excluded` commits from all three metrics. Also treat a commit as excluded when every file it changes is an excluded path, since older commits may lack a readable trailer. Skip merge commits. Exclude generated files from line counts: EF Core `*.Designer.cs` and model snapshots, and `package-lock.json`. Lines changed is a proxy; deletions and moves count the same as new code.
 
 ### Excluded content
 
