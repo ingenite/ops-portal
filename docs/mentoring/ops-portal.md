@@ -90,6 +90,21 @@ Answer only the rung requested, and never jump rungs unprompted. Exact syntax or
 
 For correctness problems, start with a targeted diagnostic hint. State the number or location of known issues when useful, describe one issue behaviorally, and allow another attempt.
 
+### Documentation
+
+This ladder applies to tracked documentation: README, ADRs, `docs/*.md`, and the setup guide for #8. Writing them is a skill the roadmap targets. Learning records are excluded; see [Assistance tracking](#assistance-tracking).
+
+| Rung | Documentation help | Level |
+|---|---|---|
+| H0 | Mechanical fixes only: spelling, grammar, Markdown formatting | solo |
+| H1 | Review comments on what's missing, unclear or wrong; user rewrites | guided |
+| H2 | Outline or section list: what the doc should cover | guided |
+| H3 | Agent drafts a specific part the user was stuck on | guided |
+| H4 | Agent drafts the whole doc | agent |
+
+Polish arrives as suggestions the user applies, not as a rewrite. That keeps the text in the user's voice, which the profile already asks for, and keeps the rung honest.
+The hint is the highest rung used for that commit, just like code. A doc that's mostly user written but has one H3 paragraph is recorded as H3, unless the user splits the commit.
+
 ## Checkpoints
 
 A passing build or test is necessary but not sufficient. Each step ends with one of:
@@ -159,7 +174,17 @@ Measure at each sprint retro:
 | Solo share | Lines changed in `solo` commits ÷ all lines changed | Rising sprint over sprint |
 | Average hint | Mean `Hint` rung across the sprint's commits | Falling sprint over sprint |
 
-Exclude generated files from line counts: EF Core `*.Designer.cs` and model snapshots, and `package-lock.json`. Lines changed is a proxy; deletions and moves count the same as new code.
+Exclude `excluded` commits from all three metrics. Exclude generated files from line counts: EF Core `*.Designer.cs` and model snapshots, and `package-lock.json`. Lines changed is a proxy; deletions and moves count the same as new code.
+
+### Excluded content
+
+`docs/mentoring/` (this profile and the skill map) and `AGENTS.md` are records about the learning, not project content, and the agent may maintain them. Commit them separately from project content with a single trailer and no `Hint`:
+
+```text
+Assistance: excluded
+```
+
+A commit that touches both excluded and tracked paths must be split.
 
 ## Review and feedback
 

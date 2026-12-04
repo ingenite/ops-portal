@@ -1,6 +1,6 @@
 # Skill map
 
-Seeded 2026-11-25 from Git history and earlier mentoring sessions. The restart sprint's baseline assessment confirms or corrects these levels.
+Seeded 2026-11-25 from Git history and earlier mentoring sessions. The S1 baseline assessment ([#19](https://github.com/ingenite/ops-portal/issues/19)) is confirming or correcting these levels: part 1 (backend) on 2026-12-01, part 2 (SPA) on 2026-12-03.
 
 ## Levels
 
@@ -24,7 +24,7 @@ A level moves only with evidence: a commit, an issue, or a checkpoint from a dat
 | Lambdas and delegates | guided | 2026-08-24 | Arrow functions in JS were the bridge |
 | LINQ operators and predicates | guided | 2026-08-26 `SqlWorkItemStore` | Leaned on T-SQL mental model at first |
 | `async`/`await` and `Task` | guided | Stores, clients, tests | |
-| Exceptions: catch, filters, wrapping | guided | f3213ff | |
+| Exceptions: catch, filters, wrapping | guided | f3213ff, 2026-12-01 baseline | OCE filter distinction partial |
 | Pattern matching and switch expressions | exposed | 2026-10-14 theory, 2026-10-17 analyzers | |
 | Generics | exposed | | |
 | Interfaces for substitution | guided | `IWorkItemStore`, `IAtlassianAssetsClient` | |
@@ -33,13 +33,14 @@ A level moves only with evidence: a commit, an issue, or a checkpoint from a dat
 
 | Skill | Level | Evidence | Notes |
 |---|---|---|---|
-| Controllers, routing, status codes | guided | Work Items API | |
-| Dependency injection and lifetimes | guided | 9322c4c, 2026-10-14 | `IServiceScopeFactory` needed a solution |
+| Controllers, routing, status codes | guided | Work Items API, 2026-12-01 baseline | 401/403 solid; `CreatedAtAction` Location header gap |
+| Dependency injection and lifetimes | guided | 9322c4c, 2026-10-14, 2026-12-01 baseline | 2026-10-14: `IServiceScopeFactory` needed a solution. 2026-12-01: scope factory reason partial; "captive dependency" was new; per-request scope partial |
 | Configuration, options, user secrets | guided | Atlassian options, README setup | |
 | Hosted services and cancellation | guided | 9322c4c, f3213ff | |
-| JWT bearer auth, claims, policies | guided | e05b3eb, b23b2b5 | |
+| JWT bearer auth, claims, policies | guided | e05b3eb, b23b2b5, 2026-12-01 baseline | Policies solid; didn't know authentication middleware is added automatically, or how the Authority is used for signing keys |
 | OpenAPI and Swagger | guided | a95370b | |
 | Typed `HttpClient` integrations | guided | 1b87c96 | |
+| Model binding and validation | exposed | 2026-12-01 baseline | Gap, then brief and predict drill (status code assisted) |
 
 ## EF Core and SQL
 
@@ -47,7 +48,7 @@ A level moves only with evidence: a commit, an issue, or a checkpoint from a dat
 |---|---|---|---|
 | DbContext, entities, keys, relationships | guided | Migrations, 1079c40 | |
 | Migrations | guided | Three migrations | |
-| Query tracking and `AsNoTracking` | guided | `SqlWorkItemStore` | |
+| Query tracking and `AsNoTracking` | guided | `SqlWorkItemStore`, 2026-12-01 baseline | Explained behavior and the misuse case correctly from memory |
 | T-SQL basics | independent | Prior experience | Confirm in baseline |
 | Indexes and query plans | — | | Data and reporting phase |
 | Transactions and optimistic concurrency | — | | Write-back phase |
@@ -57,7 +58,7 @@ A level moves only with evidence: a commit, an issue, or a checkpoint from a dat
 | Skill | Level | Evidence | Notes |
 |---|---|---|---|
 | xUnit facts, theories, arrange/act/assert | independent | 2026-08-23 unhappy-path tests, 2026-10-14 theory refactor | Simple cases |
-| `WebApplicationFactory` integration tests | guided | `OpsPortalApiFactory` | |
+| `WebApplicationFactory` integration tests | guided | `OpsPortalApiFactory`, 2026-12-01 baseline | Believed controllers were mocked; corrected |
 | Test doubles and fakes | guided | 4c503f5 | |
 | Async coordination (`TaskCompletionSource`, `FakeTimeProvider`) | exposed | 2026-10-14 | Full solution needed |
 | SQLite-backed data tests | guided | 8f4e3a7 | |
@@ -67,14 +68,16 @@ A level moves only with evidence: a commit, an issue, or a checkpoint from a dat
 
 | Skill | Level | Evidence | Notes |
 |---|---|---|---|
-| JavaScript fundamentals | guided | Eloquent JavaScript labs | Confirm in baseline |
+| JavaScript fundamentals | guided | Eloquent JavaScript labs, 2026-12-03 baseline | Rejection skipping code after `await` correct; reasoned correctly about captured values |
 | TypeScript types and interfaces | guided | `models/` | |
 | Components and props | guided | `WorkItemsList`, report view | |
-| State and effects | guided | `App.tsx` | |
+| State and updates (`useState`, updater functions) | exposed | `App.tsx`, 2026-12-03 baseline | Explained the concurrent-update race; "stale closure" was a new term. Lowered from guided by self-assessment |
+| Effects and component lifecycle | exposed | `App.tsx`, 2026-12-03 baseline | Effects, mount/unmount, cleanup, and StrictMode double-run unclear; parked for Frontend phase. Lowered from guided by self-assessment |
 | Forms and controlled inputs | guided | `CreateWorkItemForm` | |
-| Fetching, loading, and error states | guided | `api/` | |
+| Fetching, loading, and error states | guided | `api/`, 2026-12-03 baseline | Couldn't trace a failed create to the form's alert from memory |
 | Vitest and Testing Library | guided | Component tests | |
-| SPA authentication (keycloak-js) | guided | f80638e | |
+| SPA authentication (keycloak-js) | guided | f80638e, 2026-12-03 baseline | Redirect and auth gate right; `updateToken` refresh right (401 named after prompting) |
+| Dev server proxy and same-origin | exposed | 2026-12-03 baseline | Knew the Vite proxy; CORS implication was new, understood after brief |
 | Client-side routing | — | | Frontend phase |
 
 ## HTML and CSS
