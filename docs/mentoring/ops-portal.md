@@ -92,7 +92,7 @@ For correctness problems, start with a targeted diagnostic hint. State the numbe
 
 ### Documentation
 
-Exclude: docs/mentoring/ (the profile and skill map) and AGENTS.md. These are records about the learning, not project content. The metric is supposed to measure engineering work. Keep tracking: README, ADRs, docs/*.md and the setup guide for #8 - writing them is also a skill the roadmap targets.
+This ladder applies to tracked documentation: README, ADRs, `docs/*.md`, and the setup guide for #8. Writing them is a skill the roadmap targets. Learning records are excluded; see [Assistance tracking](#assistance-tracking).
 
 | Rung | Documentation help | Level |
 |---|---|---|
@@ -174,7 +174,17 @@ Measure at each sprint retro:
 | Solo share | Lines changed in `solo` commits ÷ all lines changed | Rising sprint over sprint |
 | Average hint | Mean `Hint` rung across the sprint's commits | Falling sprint over sprint |
 
-Exclude generated files from line counts: EF Core `*.Designer.cs` and model snapshots, and `package-lock.json`. Lines changed is a proxy; deletions and moves count the same as new code.
+Exclude `excluded` commits from all three metrics. Exclude generated files from line counts: EF Core `*.Designer.cs` and model snapshots, and `package-lock.json`. Lines changed is a proxy; deletions and moves count the same as new code.
+
+### Excluded content
+
+`docs/mentoring/` (this profile and the skill map) and `AGENTS.md` are records about the learning, not project content, and the agent may maintain them. Commit them separately from project content with a single trailer and no `Hint`:
+
+```text
+Assistance: excluded
+```
+
+A commit that touches both excluded and tracked paths must be split.
 
 ## Review and feedback
 
