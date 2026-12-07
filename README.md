@@ -72,35 +72,35 @@ See the [learning roadmap](docs/roadmap.md) for the sequence, learning objective
 - WSL2
 - Docker Desktop (requires WSL2)
 - Git for Windows
-- pwsh
 
 ### Initial Setup
 
-1. In pwsh, run these commands from the repository root
+Run all commands from the project root directory.
 
-    ```powershell
-    Import-Module .\OpsPortal.psm1
-    # Append -Overwrite to back up an existing file and create a new one
-    New-EnvFile
+1. Create a `.env` file in `infra/` and add the `sa` password for MSSQL with the following format:
+
+    ```
+    MSSQL_SA_PASSWORD=MyPassword
     ```
 
 2. Restore repo-local EF Core with `dotnet tool restore`.
-3. Configure `ConnectionStrings:OpsPortalDatabase` with dotnet User Secrets
+3. Add the SQL connection string to user-secrets
 
-    ```powershell
-    Set-dotNetUserSecret
+    ```sh
+    dotnet user-secrets set "ConnectionStrings:OpsPortalDatabase" "Server=MySqlServerName;Database=MyDatabase;User=sa;Password=MySaPassword;TrustServerCertificate=True;" --project src/OpsPortal.Api
     ```
 
 4. Start SQL container
 
-    ```powershell
-    Start-SqlContainer
+    ```sh
+    docker compose -f infra/compose.yaml up -d
+    docker compose -f infra/compose.yaml ps
     ```
 
 5. Apply existing EF Core migrations
 
-    ```powershell
-    Invoke-EFDatabaseUpdate
+    ```sh
+    dotnet ef database update --project src/OpsPortal.Api
     ```
 
 ### Verify API
