@@ -29,14 +29,14 @@ S2 and S3 span the holidays and carry less scope.
 Get back to a working environment, measure where things stand, and put tracking in place.
 
 - Complete first-clone setup ([#8](https://github.com/ingenite/ops-portal/issues/8)).
-- Improve PowerShell helpers ([#5](https://github.com/ingenite/ops-portal/issues/5)), including a `Get-AssistanceReport` function that reads commit trailers and reports the assistance metrics.
+- Retire `OpsPortal.psm` - see ([#5](https://github.com/ingenite/ops-portal/issues/5)) for details.
 - Baseline assessment: explain existing code without notes, and confirm or correct the skill map.
 - Create GitHub milestones S1–S12 and an estimate field on the project board.
 
 **Done when:** a clean clone reaches a running app in under 30 minutes using only the README, the skill map is confirmed, and the S1 retro reports assistance metrics.
 
-**Skills:** PowerShell toolmaking, Git log parsing, estimating.
-**Solo milestone:** `Get-AssistanceReport`.
+**Skills:** Estimating.
+**Solo milestone:** None.
 
 ## 1. Frontend catch-up
 
@@ -182,3 +182,4 @@ Use personal development environments and fake data. Employer systems, data, cre
 | Date | Change |
 |---|---|
 | 2026-11-25 | Rewrote as a dated curriculum; added the microservices phases |
+| 2026-12-06 | Remove PowerShell tasks as an objective of the project |
