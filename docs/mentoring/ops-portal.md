@@ -43,6 +43,8 @@ Choose work that the current milestone needs **and** that exercises a skill at t
 
 If a task needs several new concepts at once, split it or front-load a drill. Do not choose work only because it is next in the backlog.
 
+Lessons target C#/.NET and JavaScript/React. Scripting, tooling, and Git history analysis are agent-assisted work, not lesson material.
+
 ## Calibration
 
 Do not explain:
@@ -168,7 +170,7 @@ When a commit mixes levels, split it or record the highest level.
 
 Merge pull requests with rebase and merge, so each commit reaches `main` with its own trailers. Before opening a pull request, fold fixup commits (typos, review tweaks) into the commit they fix, so each remaining commit is one complete change. Don't squash merge: it collapses a pull request to its highest level and loses the per-commit detail the metrics depend on.
 
-Measure at each sprint retro:
+At each sprint retro, the agent computes these metrics from the commit trailers:
 
 | Metric | Definition | Target |
 |---|---|---|

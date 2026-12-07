@@ -92,7 +92,7 @@ A level moves only with evidence: a commit, an issue, or a checkpoint from a dat
 
 | Skill | Level | Evidence | Notes |
 |---|---|---|---|
-| PowerShell toolmaking | independent | `OpsPortal.psm1` | |
+| PowerShell toolmaking | independent | `OpsPortal.psm1` | Outside lesson scope; module retired (#5) |
 | Git solo workflow, branches, PRs | guided | 2026-10-15 first PR | Prior GitLab MR experience |
 | GitHub Actions | guided | a0dcd3d | |
 | Docker and Compose | guided | `infra/compose.yaml` | |
