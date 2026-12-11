@@ -12,5 +12,69 @@ services:
       - "1433:1433"
     volumes:
       - ops-portal-sqlserver-data:/var/opt/mssql
+    networks:
+      - default
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          SQLCMDPASSWORD="$$MSSQL_SA_PASSWORD" /opt/mssql-tools18/bin/sqlcmd
+          -S localhost -U sa -d master -C -b -l 3 -Q "SET NOCOUNT ON; SELECT 1;" >/dev/null
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  sqlserver-init:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    environment:
+      SQLCMDPASSWORD: ${MSSQL_SA_PASSWORD}
+      KC_DB_PASSWORD: ${KC_DB_PASSWORD}
+    volumes:
+      - ./init.sql:/init.sql:ro
+    entrypoint: ["/bin/bash", "-e", "-o", "pipefail", "-c"]
+    command:
+      - |
+        : "$${KC_DB_PASSWORD:?KC_DB_PASSWORD is required}"
+        # Pass the password as hex so sqlcmd substitutes only SQL-safe characters.
+        KC_DB_PASSWORD_HEX=$$(printf '%s' "$$KC_DB_PASSWORD" |
+          iconv -f UTF-8 -t UTF-16LE | od -An -v -tx1 | tr -d '[:space:]')
+        export KC_DB_PASSWORD_HEX
+
+        /opt/mssql-tools18/bin/sqlcmd -S sqlserver -U sa -d master -C -b -t 60 -i /init.sql
+        SQLCMDPASSWORD="$$KC_DB_PASSWORD" /opt/mssql-tools18/bin/sqlcmd \
+          -S sqlserver -U keycloak_app -d Keycloak -C -b \
+          -Q "IF ISNULL(IS_ROLEMEMBER(N'db_owner'), 0) <> 1 THROW 50001, 'keycloak_app requires db_owner in Keycloak.', 1;"
+    restart: "no"
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.7.4
+    container_name: ops-portal-keycloak
+    hostname: ops-portal-keycloak
+    user: "1000"
+    working_dir: /
+    command: ["start-dev", "--import-realm"]
+    volumes:
+      - ./opsportal-realm.json:/opt/keycloak/data/import/opsportal-realm.json:ro
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KC_BOOTSTRAP_ADMIN_USERNAME:-admin}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_BOOTSTRAP_ADMIN_PASSWORD}
+      KC_DB: mssql
+      KC_DB_URL_HOST: ops-portal-sqlserver
+      KC_DB_URL_PORT: "1433"
+      KC_DB_URL_DATABASE: Keycloak
+      KC_DB_USERNAME: keycloak_app
+      KCRAW_DB_PASSWORD: ${KC_DB_PASSWORD}
+      KC_DB_URL_PROPERTIES: ";encrypt=true;trustServerCertificate=true"
+      KC_RUN_IN_CONTAINER: "true"
+    ports:
+      - "127.0.0.1:8081:8080"
+    depends_on:
+      sqlserver-init:
+        condition: service_completed_successfully
+    restart: "no"
+
 volumes:
   ops-portal-sqlserver-data:

@@ -1,6 +1,6 @@
 # OpsPortal
 
-> **Learning project — not production-ready.** OpsPortal is under active development, and the local setup path is still being completed in [#8](https://github.com/ingenite/ops-portal/issues/8).
+> **Learning project — not production-ready.** OpsPortal is under active development.
 
 ## Project scope
 
@@ -28,14 +28,6 @@ AI serves as a mentor or tutor to explain concepts, discuss tradeoffs, and revie
 - **Background processing:** Optional application synchronization in the API host, with shared coordination for manual and scheduled runs
 - **Identity:** Keycloak OIDC sign-in, JWT bearer authentication, and API-enforced Reader/Admin authorization
 - **Tests:** Frontend unit tests and backend API/unit tests
-
-The browser handles interaction and presentation. The API validates requests,
-enforces authorization, integrates with external services, and owns database
-access and reporting queries. [ADR 0001](docs/adr/0001-use-a-backend-for-frontend.md)
-describes this backend-for-frontend role. Keycloak sign-in runs in the SPA,
-which holds the user's access token and forwards it with API requests; the API
-validates the token and enforces the
-[endpoint role policies](docs/authorization-role-mapping.md).
 
 ## Implemented features
 
@@ -66,61 +58,123 @@ See the [learning roadmap](docs/roadmap.md) for the sequence, learning objective
 
 ## Local Development
 
+The instructions provided below are for Windows. Use Windows PowerShell or PowerShell v7.
+
 ### Prerequisites
 
-- .NET 11 SDK
-- WSL2
-- Docker Desktop (requires WSL2)
-- Git for Windows
+For Windows, pre-reqs are available through `winget`. Installs latest version of each package.
 
-### Initial Setup
+> Once the repo is cloned locally, all commands should be run from the project root, e.g. `C:\repos\ops-portal`, unless specified otherwise.
 
-Run all commands from the project root directory.
+```
+# dotnet SDK and NodeJS
+winget install Microsoft.DotNet.SDK.11
+winget install OpenJS.NodeJS
 
-1. Create a `.env` file in `infra/` and add the `sa` password for MSSQL with the following format:
+# Git and GitHub CLI, if not already installed
+winget install Git.Git
+winget install GitHub.cli
 
-    ```
-    MSSQL_SA_PASSWORD=MyPassword
-    ```
+# Install Windows Subsystem for Linux (wsl) -- requires Administrator rights
+wsl --install
 
-2. Restore repo-local EF Core with `dotnet tool restore`.
-3. Add the SQL connection string to user-secrets
+# Restart after installing WSL
+## Restart-Computer; shutdown /r /t 0
 
-    ```sh
-    dotnet user-secrets set "ConnectionStrings:OpsPortalDatabase" "Server=MySqlServerName;Database=MyDatabase;User=sa;Password=MySaPassword;TrustServerCertificate=True;" --project src/OpsPortal.Api
-    ```
+# Docker - requires accepting EULA, sign-in to Docker is not required
+winget install Docker.DockerDesktop
+docker desktop start
+```
 
-4. Start SQL container
+### Clone Repo
 
-    ```sh
-    docker compose -f infra/compose.yaml up -d
-    docker compose -f infra/compose.yaml ps
-    ```
+> Executed from the parent dir where you'd like the project, e.g. Run in `C:\repos` yields `C:\repos\ops-portal`.
 
-5. Apply existing EF Core migrations
+```
+# Authenticate GitHub CLI then clone. Use default options.
+gh auth login
+gh repo clone ingenite/ops-portal
+```
 
-    ```sh
-    dotnet ef database update --project src/OpsPortal.Api
-    ```
+### Env Variables
 
-### Verify API
+Open `infra/.env.example`, replace the placeholder values with your own. Save as `infra/.env`.
 
-With the API running locally, open [Swagger UI](http://localhost:5096/swagger).
+`MSSQL_SA_PASSWORD` must meet [these password requirements](https://learn.microsoft.com/en-us/sql/linux/quickstart-install-docker).  Reusing an existing volume need the passwords already set in SQL Server. Changing the passwords in `infra/.env` does not rotate them.
 
-Swagger UI is available in the Development environment. It displays the generated OpenAPI contract and supports executing requests against the running API.
+### Docker
 
-Click **Authorize**, use the **Keycloak** option, and sign in with a local test
-user. Swagger obtains the access token through Authorization Code with PKCE
-and sends it with requests. The **Bearer** option also accepts an existing
-access token. See the [Swagger sign-in recovery notes](docs/swagger-authentication.md)
-to recreate the Keycloak client when restoring the development environment.
+```
+# Start docker if not already running
+docker desktop start
 
-All Work Items, Reporting, and Applications endpoints require a valid Keycloak
-access token. Requests without authentication return `401 Unauthorized`;
-authenticated callers without the required role receive `403 Forbidden`.
-Use the signed-in SPA to check Work Items and Reporting. Direct API requests
-must include a bearer access token with the appropriate role. See the
-[authorization role mapping](docs/authorization-role-mapping.md) for endpoint permissions.
+# Add MSSQL and Keycloak containers
+docker compose --file infra/compose.yaml up --pull always -d
+```
+
+### DotNet
+
+> Run `dotnet` commands from `src/OpsPortal.Api/`
+
+```
+# Restore repo-local EF Core
+dotnet tool restore
+
+# Add user-secrets; replace any placeholder values and brackets, noted in this format: [ChangeThisPassword]
+dotnet user-secrets set "ConnectionStrings:OpsPortalDatabase" "Server=localhost,1433;Database=OpsPortal;User Id=sa;Password=[TheSamePasswordInEnvFile];TrustServerCertificate=True"
+
+# ApplicationSync requires a valid Atlassian workspace
+dotnet user-secrets set "ApplicationSync:Enabled" "false"
+
+# Atlassian values must be set, can be placeholders if ApplicationSync:Enabled = false
+dotnet user-secrets set "Atlassian:CloudId" "optional-cloud-guid"
+dotnet user-secrets set "Atlassian:WorkspaceId" "optional-workspace-guid"
+dotnet user-secrets set "Atlassian:Email" "EmailAssociatedWithToken@fake.fake"
+dotnet user-secrets set "Atlassian:ApiToken" "optional-api-token"
+dotnet user-secrets set "Atlassian:ApplicationsAqlQuery" "objectType = Application"
+dotnet user-secrets set "Atlassian:ApplicationsMaxResults" 25
+
+# Keycloak - values configured in compose.yaml and imported config
+dotnet user-secrets set "Api:Authority" "http://localhost:8081/realms/opsportal"
+dotnet user-secrets set "Api:Audience" "opsportal-api"
+
+# Create database and apply EF migrations
+dotnet ef database update
+
+# Build, run tests, and start
+dotnet build
+dotnet test ../../tests/OpsPortal.Api.Tests
+dotnet run --launch-profile http
+```
+
+### Node
+
+> Run `node` and `npm` commands from `src/OpsPortal.Web/`
+
+**Note:** `npm` can resolve to `npm.ps1` in PowerShell and may be blocked by execution policy. Use `npm.cmd` if you have issues with the alias.
+
+```
+# Install dependencies locally
+npm install
+
+# Build, run tests, and start
+npm run build
+npm run test
+npm run dev
+```
+
+### Local URLs and Users
+
+- [OpsPortal](http://localhost:5173)
+  - Users: `opsreader` and `opsadmin`
+  - Imported with password: `password`
+  - Passwords can be changed in the Keycloak Admin Console.
+- [Keycloak Admin Console](http://localhost:8081/admin)
+  - Admin user is the value from `KC_BOOTSTRAP_ADMIN_USERNAME` in `infra/.env`.
+  - Corresponding password is the value from `KC_BOOTSTRAP_ADMIN_PASSWORD`.
+  - Change user password: **Manage Realms > opsportal > Users > Select user > Credentials > Reset Password**
+- [Swagger UI](http://localhost:5096/swagger)
+  - Click **Authorize** on the main page, and **Authorize** in the modal section for **Keycloak**. `client_secret` is not required.
 
 ## License
 
