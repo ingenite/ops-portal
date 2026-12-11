@@ -1,6 +1,6 @@
 # Swagger sign-in recovery notes
 
-Use these notes to recreate Swagger sign-in after moving to a new development
+Use these notes to manually recreate Swagger sign-in after moving to a new development
 machine or rebuilding the local Keycloak realm. They record the configuration
 used by this project. Keycloak stores its clients, users, and role assignments
 outside the repository; cloning the code does not recreate those settings.
