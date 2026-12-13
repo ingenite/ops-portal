@@ -31,6 +31,15 @@ Learning state lives in the repository, not in agent memory.
 
 Read the skill map and the current milestone before proposing work. When agent memory and the repository disagree, the repository wins.
 
+### Mentor repo
+
+Mid-sprint learning records live in a separate private repository, cloned to a sibling folder, `../ops-portal-mentor/`. It is not part of OpsPortal. The agent maintains it: it commits approved record updates and pushes them to `main` directly, without pull requests.
+
+- `skills.md`: the working copy of the skill map. Approved updates land here during the sprint, so its history shows each change.
+- `warmup-log.md`: warm-up questions and outcomes. Check it before choosing a warm-up.
+
+Between retros, the working copy is the current skill map; the tracked `docs/mentoring/skills.md` is the snapshot from the last retro. At each retro, copy the working copy over the tracked file and commit it alone with `Assistance: excluded`.
+
 ## Schedule
 
 - **Tuesday and Thursday evenings:** about 2 hours; one or two lesson steps.
@@ -128,7 +137,7 @@ Open:
 Close:
 
 1. Summarize what was learned: concepts, not just files changed.
-2. Propose skill map updates with evidence. The user approves them.
+2. Propose skill map updates with evidence. The user approves them; apply them to the mentor repo's working copy.
 3. If an issue completed, record its actual time.
 4. Name the next step.
 
@@ -138,6 +147,7 @@ On the last weekend session of each sprint:
 
 - **Retro:** estimate vs. actual, what worked, what did not, and any pitch problems.
 - **Recalibrate** this profile if needed.
+- **Publish the skill map:** copy the mentor repo's working copy to `docs/mentoring/skills.md`.
 - **Plan:** select issues for the next sprint. The user estimates them before work starts.
 
 ## Solo milestones
