@@ -10,14 +10,15 @@ import { WorkItemsList } from "./components/WorkItemsList";
 import { CreateWorkItemForm } from "./components/CreateWorkItemForm";
 import { WorkItemsByStatusReportView } from "./components/WorkItemsByStatusReportView";
 import keycloak from "./auth/keycloak";
+import { ApplicationsListView } from "./components/ApplicationsListView";
 
 function App() {
   const [workItems, setWorkItems] = useState<WorkItem[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [activeView, setActiveView] = useState<"workItems" | "reporting">(
-    "workItems",
-  );
+  const [activeView, setActiveView] = useState<
+    "workItems" | "reporting" | "applications"
+  >("workItems");
   const [signOutError, setSignOutError] = useState<string | null>(null);
 
   const username = keycloak.tokenParsed?.preferred_username ?? "Unknown user";
@@ -123,6 +124,13 @@ function App() {
           >
             Reporting
           </button>
+          <button
+            type="button"
+            onClick={() => setActiveView("applications")}
+            aria-pressed={activeView === "applications"}
+          >
+            Applications
+          </button>
         </nav>
       </header>
       {activeView === "workItems" ? (
@@ -152,8 +160,10 @@ function App() {
             </>
           )}
         </>
-      ) : (
+      ) : activeView === "reporting" ? (
         <WorkItemsByStatusReportView />
+      ) : (
+        <ApplicationsListView />
       )}
     </main>
   );
