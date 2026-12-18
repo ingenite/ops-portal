@@ -2,7 +2,6 @@ import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ApplicationsListView } from "./ApplicationsListView";
 import { getApplications } from "../api/applicationsApi";
-import type { ApplicationListRow } from "../models/ApplicationListRow";
 
 afterEach(() => {
   cleanup();
