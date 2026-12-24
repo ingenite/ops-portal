@@ -7,9 +7,13 @@ afterEach(() => {
   cleanup();
 });
 
+const onCreate = vi.fn().mockResolvedValue(undefined);
+
 describe("CreateWorkItemForm", () => {
   it("renders a title input and a Create button", () => {
-    render(<CreateWorkItemForm onCreate={async () => {}} />);
+    render(
+      <CreateWorkItemForm onCreate={async () => {}} applicationOptions={[]} />,
+    );
 
     expect(
       screen.getByRole("textbox", { name: "New WorkItem Title:" }),
@@ -22,34 +26,85 @@ describe("CreateWorkItemForm", () => {
 
   it("calls onCreate with a trimmed title on submit", async () => {
     const user = userEvent.setup();
-    const onCreate = vi.fn().mockResolvedValue(undefined);
 
-    render(<CreateWorkItemForm onCreate={onCreate} />);
+    render(<CreateWorkItemForm onCreate={onCreate} applicationOptions={[]} />);
 
     await user.type(
       screen.getByRole("textbox", { name: "New WorkItem Title:" }),
       "  Review API contract  ",
     );
-
     await user.click(screen.getByRole("button", { name: "Create" }));
 
     expect(onCreate).toHaveBeenCalledTimes(1);
-    expect(onCreate).toHaveBeenCalledWith("Review API contract");
+    expect(onCreate).toHaveBeenCalledWith("Review API contract", null);
   });
 
   it("does not call onCreate when the submitted title contains only whitespace", async () => {
     const user = userEvent.setup();
-    const onCreate = vi.fn().mockResolvedValue(undefined);
 
-    render(<CreateWorkItemForm onCreate={onCreate} />);
+    render(<CreateWorkItemForm onCreate={onCreate} applicationOptions={[]} />);
 
     await user.type(
       screen.getByRole("textbox", { name: "New WorkItem Title:" }),
       "  ",
     );
-
     await user.click(screen.getByRole("button", { name: "Create" }));
 
     expect(onCreate).not.toHaveBeenCalled();
+  });
+
+  it("creates new item with associated application", async () => {
+    const user = userEvent.setup();
+
+    render(
+      <CreateWorkItemForm
+        onCreate={onCreate}
+        applicationOptions={[
+          { name: "Test App", id: "A60B43F0-BD7A-40C3-8191-251137DB79D8" },
+        ]}
+      />,
+    );
+
+    await user.type(
+      screen.getByRole("textbox", { name: "New WorkItem Title:" }),
+      "Item with applicationId",
+    );
+    await user.selectOptions(
+      screen.getByRole("combobox", { name: "Linked Application:" }),
+      "A60B43F0-BD7A-40C3-8191-251137DB79D8",
+    );
+    await user.click(screen.getByRole("button", { name: "Create" }));
+
+    expect(onCreate).toHaveBeenCalled();
+    expect(onCreate).toHaveBeenCalledWith(
+      "Item with applicationId",
+      "A60B43F0-BD7A-40C3-8191-251137DB79D8",
+    );
+  });
+
+  it("creates new item without applicationId", async () => {
+    const user = userEvent.setup();
+
+    render(
+      <CreateWorkItemForm
+        onCreate={onCreate}
+        applicationOptions={[
+          { name: "Test App", id: "A60B43F0-BD7A-40C3-8191-251137DB79D8" },
+        ]}
+      />,
+    );
+
+    await user.type(
+      screen.getByRole("textbox", { name: "New WorkItem Title:" }),
+      "No applicationId",
+    );
+    await user.selectOptions(
+      screen.getByRole("combobox", { name: "Linked Application:" }),
+      "",
+    );
+    await user.click(screen.getByRole("button", { name: "Create" }));
+
+    expect(onCreate).toHaveBeenCalled();
+    expect(onCreate).toHaveBeenCalledWith("No applicationId", null);
   });
 });

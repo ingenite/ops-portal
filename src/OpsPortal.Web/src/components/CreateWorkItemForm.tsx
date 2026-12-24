@@ -1,11 +1,21 @@
 import { useState } from "react";
 
 type CreateWorkItemFormProps = {
-  onCreate: (title: string) => Promise<void>;
+  onCreate: (title: string, applicationId: string | null) => Promise<void>;
+  applicationOptions: ApplicationOption[];
 };
 
-export function CreateWorkItemForm({ onCreate }: CreateWorkItemFormProps) {
+type ApplicationOption = {
+  name: string;
+  id: string;
+};
+
+export function CreateWorkItemForm({
+  onCreate,
+  applicationOptions,
+}: CreateWorkItemFormProps) {
   const [title, setTitle] = useState("");
+  const [applicationId, setApplicationId] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
@@ -16,13 +26,16 @@ export function CreateWorkItemForm({ onCreate }: CreateWorkItemFormProps) {
     if (!trimmedTitle) {
       return;
     }
+    let appId: string | null = null;
+    if (applicationId) appId = applicationId;
 
     setErrorMessage(null);
     setIsSubmitting(true);
 
     try {
-      await onCreate(trimmedTitle);
+      await onCreate(trimmedTitle, appId);
       setTitle("");
+      setApplicationId("");
     } catch (error: unknown) {
       setErrorMessage(
         error instanceof Error ? error.message : "An unknown error occurred",
@@ -44,7 +57,24 @@ export function CreateWorkItemForm({ onCreate }: CreateWorkItemFormProps) {
             disabled={isSubmitting}
           />
         </label>
-
+        <label className="title-field">
+          <span>Linked Application:</span>
+          <select
+            role="combobox"
+            value={applicationId}
+            onChange={(e) => setApplicationId(e.target.value)}
+            disabled={isSubmitting}
+          >
+            <option key="none" value="">
+              No Application
+            </option>
+            {applicationOptions.map(({ name: displayName, id: appId }) => (
+              <option key={appId} value={appId}>
+                {displayName}
+              </option>
+            ))}
+          </select>
+        </label>
         <button
           className="primary-button"
           type="submit"
