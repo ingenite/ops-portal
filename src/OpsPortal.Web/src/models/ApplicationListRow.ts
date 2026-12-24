@@ -7,3 +7,10 @@ export type ApplicationListRow = {
   lastSyncedAtUtc: string;
   id: string;
 };
+
+export type ApplicationOption = Pick<ApplicationListRow, "name" | "id">;
+
+export type ApplicationOptionState =
+  | { status: "loading" }
+  | { status: "error" }
+  | { status: "loaded"; items: ApplicationOption[] };
