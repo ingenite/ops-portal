@@ -8,10 +8,12 @@ export type WorkItem = {
   status: WorkItemStatus;
   createdAtUtc: string;
   updatedAtUtc: string;
+  applicationId: string | null;
 };
 
 export type CreateWorkItemRequest = {
   title: string;
+  applicationId: string | null;
 };
 
 export type UpdateWorkItemStatusRequest = {

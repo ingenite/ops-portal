@@ -55,8 +55,11 @@ function App() {
     };
   }, []);
 
-  async function handleCreateWorkItem(title: string) {
-    const createdWorkItem = await createWorkItem({ title });
+  async function handleCreateWorkItem(
+    title: string,
+    applicationId: string | null,
+  ) {
+    const createdWorkItem = await createWorkItem({ title, applicationId });
 
     setWorkItems((currentWorkItems) => [createdWorkItem, ...currentWorkItems]);
   }
@@ -145,7 +148,10 @@ function App() {
             <>
               <section className="create-work-item">
                 <h3>Create New Work Item</h3>
-                <CreateWorkItemForm onCreate={handleCreateWorkItem} />
+                <CreateWorkItemForm
+                  onCreate={handleCreateWorkItem}
+                  applicationOptions={[]}
+                />
               </section>
 
               {workItems.length === 0 ? (
