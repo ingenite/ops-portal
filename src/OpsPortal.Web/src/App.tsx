@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import type { WorkItem, WorkItemStatus } from "./models/WorkItem";
+import type { ApplicationOptionState } from "./models/ApplicationListRow";
+import { getApplications } from "./api/applicationsApi";
 import {
   getWorkItems,
   createWorkItem,
@@ -14,6 +16,9 @@ import { ApplicationsListView } from "./components/ApplicationsListView";
 
 function App() {
   const [workItems, setWorkItems] = useState<WorkItem[]>([]);
+  const [appOptState, setAppOptState] = useState<ApplicationOptionState>({
+    status: "loading",
+  });
   const [isLoading, setIsLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [activeView, setActiveView] = useState<
@@ -48,7 +53,20 @@ function App() {
       }
     }
 
+    async function loadApplicationsList() {
+      try {
+        const applicationsList = await getApplications();
+        if (!ignore)
+          setAppOptState({ status: "loaded", items: applicationsList });
+      } catch {
+        if (!ignore) {
+          setAppOptState({ status: "error" });
+        }
+      }
+    }
+
     void loadWorkItems();
+    void loadApplicationsList();
 
     return () => {
       ignore = true;
@@ -150,7 +168,7 @@ function App() {
                 <h3>Create New Work Item</h3>
                 <CreateWorkItemForm
                   onCreate={handleCreateWorkItem}
-                  applicationOptions={[]}
+                  applicationOptionsState={appOptState}
                 />
               </section>
 

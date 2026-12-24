@@ -1,18 +1,14 @@
 import { useState } from "react";
+import type { ApplicationOptionState } from "../models/ApplicationListRow";
 
 type CreateWorkItemFormProps = {
   onCreate: (title: string, applicationId: string | null) => Promise<void>;
-  applicationOptions: ApplicationOption[];
-};
-
-type ApplicationOption = {
-  name: string;
-  id: string;
+  applicationOptionsState: ApplicationOptionState;
 };
 
 export function CreateWorkItemForm({
   onCreate,
-  applicationOptions,
+  applicationOptionsState,
 }: CreateWorkItemFormProps) {
   const [title, setTitle] = useState("");
   const [applicationId, setApplicationId] = useState("");
@@ -45,6 +41,19 @@ export function CreateWorkItemForm({
     }
   }
 
+  let defaultOption = { message: "", disabled: true };
+
+  if (applicationOptionsState.status === "loading")
+    defaultOption.message = "Loading Applications...";
+  else if (applicationOptionsState.status === "error")
+    defaultOption.message = "Failed to Load Applications";
+  else if (applicationOptionsState.items.length === 0)
+    defaultOption.message = "No Applications found";
+  else {
+    defaultOption.message = "(No linked application)";
+    defaultOption.disabled = false;
+  }
+
   return (
     <form className="create-work-item-form" onSubmit={handleSubmit}>
       <div className="create-work-item-fields">
@@ -58,21 +67,24 @@ export function CreateWorkItemForm({
           />
         </label>
         <label className="title-field">
-          <span>Linked Application:</span>
+          <span>(Optional) Linked Application:</span>
           <select
-            role="combobox"
             value={applicationId}
             onChange={(e) => setApplicationId(e.target.value)}
             disabled={isSubmitting}
           >
-            <option key="none" value="">
-              No Application
+            <option key="none" value="" disabled={defaultOption.disabled}>
+              {defaultOption.message}
             </option>
-            {applicationOptions.map(({ name: displayName, id: appId }) => (
-              <option key={appId} value={appId}>
-                {displayName}
-              </option>
-            ))}
+            {applicationOptionsState.status === "loaded"
+              ? applicationOptionsState.items.map(
+                  ({ name: displayName, id: appId }) => (
+                    <option key={appId} value={appId}>
+                      {displayName}
+                    </option>
+                  ),
+                )
+              : []}
           </select>
         </label>
         <button
