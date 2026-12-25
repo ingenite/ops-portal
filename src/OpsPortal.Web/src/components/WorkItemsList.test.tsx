@@ -1,8 +1,10 @@
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { WorkItemsList } from "./WorkItemsList";
 import { createWorkItem } from "../test/factories/workItem";
+import type { ApplicationOptionState } from "../models/ApplicationListRow";
+import { fakeApplications } from "../test/factories/applicationlistrow";
 
 afterEach(() => {
   cleanup();
@@ -11,7 +13,7 @@ afterEach(() => {
 describe("WorkItemsList", () => {
   it("calls onDelete with the work item's id when Delete is clicked", async () => {
     const user = userEvent.setup();
-
+    const appOptState: ApplicationOptionState = { status: "loaded", items: [] };
     const workItem = createWorkItem();
 
     const onDelete = vi.fn().mockResolvedValue(undefined);
@@ -19,6 +21,7 @@ describe("WorkItemsList", () => {
 
     render(
       <WorkItemsList
+        appOptState={appOptState}
         workItems={[workItem]}
         onDelete={onDelete}
         onStatusChange={onStatusChange}
@@ -35,7 +38,7 @@ describe("WorkItemsList", () => {
 
   it("calls onStatusChange with the work item's id and selected status", async () => {
     const user = userEvent.setup();
-
+    const appOptState: ApplicationOptionState = { status: "loaded", items: [] };
     const workItem = createWorkItem();
 
     const onDelete = vi.fn().mockResolvedValue(undefined);
@@ -43,6 +46,7 @@ describe("WorkItemsList", () => {
 
     render(
       <WorkItemsList
+        appOptState={appOptState}
         workItems={[workItem]}
         onDelete={onDelete}
         onStatusChange={onStatusChange}
@@ -56,5 +60,83 @@ describe("WorkItemsList", () => {
 
     expect(onStatusChange).toHaveBeenCalledWith(workItem.id, "Completed");
     expect(onStatusChange).toHaveBeenCalledTimes(1);
+  });
+
+  it("linked item with applications loaded: shows the name", async () => {
+    const appOptState: ApplicationOptionState = {
+      status: "loaded",
+      items: fakeApplications,
+    };
+    const workItem = createWorkItem();
+    const appName = appOptState.items.find(
+      (app) => app.id === workItem.applicationId,
+    )?.name;
+
+    render(
+      <WorkItemsList
+        appOptState={appOptState}
+        workItems={[workItem]}
+        onDelete={async () => {}}
+        onStatusChange={async () => {}}
+      />,
+    );
+
+    const table = await screen.findByRole("table", { name: "Work Items" });
+
+    expect(
+      within(table).getByRole("row", {
+        name: `${workItem.title} ${appName} ${workItem.status} Delete`,
+      }),
+    ).toBeTruthy();
+  });
+
+  it("linked item fetch failed: shows the failure label", async () => {
+    const appOptState: ApplicationOptionState = {
+      status: "error",
+    };
+    const workItem = createWorkItem();
+
+    render(
+      <WorkItemsList
+        appOptState={appOptState}
+        workItems={[workItem]}
+        onDelete={async () => {}}
+        onStatusChange={async () => {}}
+      />,
+    );
+
+    const table = await screen.findByRole("table", { name: "Work Items" });
+
+    expect(
+      within(table).getByRole("row", {
+        name: `${workItem.title} Couldn't get Applications ${workItem.status} Delete`,
+      }),
+    ).toBeTruthy();
+  });
+
+  it("Item with no link: shows No linked Application", async () => {
+    const appOptState: ApplicationOptionState = {
+      status: "loaded",
+      items: fakeApplications,
+    };
+    let workItem = createWorkItem();
+    workItem.applicationId = null;
+
+    render(
+      <WorkItemsList
+        appOptState={appOptState}
+        workItems={[workItem]}
+        onDelete={async () => {}}
+        onStatusChange={async () => {}}
+      />,
+    );
+
+    const table = await screen.findByRole("table", { name: "Work Items" });
+
+    expect(
+      within(table).getByRole("row", {
+        name: `${workItem.title} No linked Application ${workItem.status} Delete`,
+      }),
+    ).toBeTruthy();
   });
 });

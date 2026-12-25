@@ -1,5 +1,6 @@
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { fakeApplications } from "../test/factories/applicationlistrow";
 import { ApplicationsListView } from "./ApplicationsListView";
 import { getApplications } from "../api/applicationsApi";
 
@@ -10,36 +11,6 @@ afterEach(() => {
 vi.mock("../api/applicationsApi", () => ({
   getApplications: vi.fn(),
 }));
-
-const fakeApplications = [
-  {
-    externalId: "extTestId1",
-    key: "TST-1",
-    name: "Amplify",
-    deploymentMethod: "Cloud",
-    status: "Production",
-    lastSyncedAtUtc: "2026-12-14T21:05:00+00:00",
-    id: "testId1",
-  },
-  {
-    externalId: "extTestId2",
-    key: "TST-2",
-    name: "Apache-Spark",
-    deploymentMethod: "Hybrid",
-    status: "Test",
-    lastSyncedAtUtc: "2026-12-14T21:05:00+00:00",
-    id: "testId2",
-  },
-  {
-    externalId: "extTestId3",
-    key: "TST-3",
-    name: "Apache-Tomcat",
-    deploymentMethod: null,
-    status: null,
-    lastSyncedAtUtc: "2026-12-14T21:05:00+00:00",
-    id: "testId3",
-  },
-];
 
 describe("ApplicationsListView", () => {
   it("loads and displays application results, handles nullable properties", async () => {

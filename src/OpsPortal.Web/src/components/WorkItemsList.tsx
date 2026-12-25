@@ -1,13 +1,30 @@
 import { useState } from "react";
 import type { WorkItem, WorkItemStatus } from "../models/WorkItem";
+import type { ApplicationOptionState } from "../models/ApplicationListRow";
 
 type WorkItemsListProps = {
+  appOptState: ApplicationOptionState;
   workItems: WorkItem[];
   onDelete: (id: string) => Promise<void>;
   onStatusChange: (id: string, status: WorkItemStatus) => Promise<void>;
 };
 
+function resolveApplicationLabel(
+  appOptState: ApplicationOptionState,
+  applicationId: string | null,
+) {
+  if (!applicationId) return "No linked Application";
+  if (appOptState.status === "loading") return "Loading Applications...";
+  if (appOptState.status === "error") return "Couldn't get Applications";
+
+  return (
+    appOptState.items.find((app) => app.id === applicationId)?.name ??
+    "No Application match"
+  );
+}
+
 export function WorkItemsList({
+  appOptState,
   workItems,
   onDelete,
   onStatusChange,
@@ -45,6 +62,7 @@ export function WorkItemsList({
       setUpdatingStatusId(null);
     }
   }
+
   return (
     <>
       {errorMessage && <p role="alert">{errorMessage}</p>}
@@ -55,6 +73,7 @@ export function WorkItemsList({
           <thead>
             <tr>
               <th scope="col">Title</th>
+              <th scope="col">Application</th>
               <th scope="col">Status</th>
               <th scope="col">Actions</th>
             </tr>
@@ -64,6 +83,9 @@ export function WorkItemsList({
             {workItems.map((workItem) => (
               <tr key={workItem.id}>
                 <td>{workItem.title}</td>
+                <td>
+                  {resolveApplicationLabel(appOptState, workItem.applicationId)}
+                </td>
                 <td>
                   <select
                     value={workItem.status}
