@@ -176,6 +176,7 @@ function App() {
                 <p>No work items found.</p>
               ) : (
                 <WorkItemsList
+                  appOptState={appOptState}
                   workItems={workItems}
                   onDelete={handleDeleteWorkItem}
                   onStatusChange={handleStatusChange}
