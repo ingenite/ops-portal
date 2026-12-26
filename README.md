@@ -38,13 +38,14 @@ AI serves as a mentor or tutor to explain concepts, discuss tradeoffs, and revie
 - Applications API for reading the stored copy and requesting manual synchronization. Stored reads do not depend on a successful provider request.
 - Optional background synchronization with an initial run and a five-minute interval. Manual and background runs share overlap protection within one API process.
 - Background synchronization logs recoverable HTTP, JSON, database, and non-shutdown cancellation failures, then retries on the next scheduled run. Shutdown cancellation releases the gate without logging an error.
-- Optional application associations when creating work items through the API, validated against the configured workspace. Application selection and an Applications view remain pending in the React interface.
+- Applications view in the React interface, listing stored records with their last sync time.
+- Optional application associations when creating work items, validated against the configured workspace. The Work Items view shows the linked application.
 - Database-backed status-count report displayed in a semantic table.
-- Navigation between Work Items and Reporting. Opening Reporting fetches current counts.
+- Navigation between Work Items, Reporting, and Applications. Opening Reporting fetches current counts.
 - Loading and error handling for frontend data requests.
 - Interactive API documentation through Swagger UI.
 - Backend API tests and frontend component tests, including report loading and display of zero counts.
-- Keycloak SPA sign-in and access-token refresh before Work Items and Reporting requests.
+- Keycloak SPA sign-in and access-token refresh before Work Items, Reporting, and Applications requests.
 - API authorization policies: Reader/Admin access for reads and Admin-only access for work item mutations and application synchronization.
 - Authorization integration tests for all eight endpoints, including proof that denied sync requests do not call the external provider.
 
