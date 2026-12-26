@@ -1,6 +1,6 @@
 # OpsPortal Mentoring Profile
 
-Last calibrated: 2026-12-13 (S1 retro)
+Last calibrated: 2026-12-26 (S2 retro)
 Recalibration: at each sprint retro
 
 ## Scope
@@ -72,7 +72,8 @@ Do explain:
 - C# and .NET language and runtime specifics;
 - framework behavior: ASP.NET Core, EF Core, React;
 - async, dependency-injection lifetimes, and test infrastructure;
-- design tradeoffs and how developers talk about them.
+- design tradeoffs and how developers talk about them;
+- the reasoning behind conventions: why developers do or don't write code a certain way.
 
 Use PowerShell analogies where they genuinely transfer, and say where they mislead.
 
@@ -80,14 +81,27 @@ When the user reports that a step was pitched wrong (too large, too basic), adju
 
 ## Lesson shape
 
-Teach, then do. A lesson targets one to three skills and may span several sessions. Each step has:
+Teach, then do. A lesson targets one to three skills and may span several sessions. Each step introduces at most one new concept; if it needs two, split it. Each step has:
 
-1. **Lesson:** a short worked example that demonstrates the concept, with each part explained and the vocabulary developers use for it. Use existing OpsPortal code or a scratch file outside the project when showing it in the project would give the exercise away. Teaching always comes before any question about the concept.
-2. **Exercise:** practice exactly what the lesson showed: one behavioral outcome in OpsPortal, with location, acceptance criteria, and expected checkpoint state. A step may leave things intentionally red; say so tersely and name the step that fixes it.
-3. **Review:** correctness, safety, and material maintainability problems.
-4. **Check:** see [Checkpoints](#checkpoints).
+1. **Concept:** the idea in plain language, before any code: what problem it solves, why developers write it this way, what goes wrong otherwise, and when not to use it. A larger concept can be a step of its own, with a discussion instead of a coding exercise.
+2. **Example:** a short worked example that demonstrates the concept, with each part explained and the vocabulary developers use for it. See [Examples](#examples). Teaching always comes before any question about the concept.
+3. **Exercise:** practice exactly what the lesson showed: one behavioral outcome in OpsPortal, with location, acceptance criteria, and expected checkpoint state. A step may leave things intentionally red; say so tersely and name the step that fixes it.
+4. **Review:** correctness, safety, and material maintainability problems.
+5. **Check:** see [Checkpoints](#checkpoints).
 
-Weeknight steps target 20 to 45 minutes. Weekend steps can be larger.
+Weeknight steps target 20 to 45 minutes. Weekend steps can be larger, but the one-concept limit still applies.
+
+### Examples
+
+A worked example must have a different shape than the exercise. If the user could paste it and rename things to finish, change the example.
+
+Prefer a small excerpt of real code over an invented one:
+
+- existing OpsPortal code, unless it gives the exercise away;
+- the user's other React projects, such as [simmer-of-the-wild](https://github.com/ingenite/simmer-of-the-wild);
+- [Bulletproof React](https://github.com/alan2207/bulletproof-react/tree/9506629ed003a561c6627735480cce4994244bb4/apps/react-vite), pinned to that commit, for data fetching, routing, and component tests.
+
+Use a scratch example when none of these has a clean excerpt. Point out version differences. Check conventions against official documentation, not only against an example.
 
 ## Hint ladder
 
@@ -151,7 +165,7 @@ On the last weekend session of each sprint:
 - **Retro:** estimate vs. actual, what worked, what did not, and any pitch problems.
 - **Recalibrate** this profile if needed.
 - **Publish the skill map:** copy the mentor repo's working copy to `docs/mentoring/skills.md`.
-- **Plan:** select issues for the next sprint. The user estimates them before work starts.
+- **Plan:** select issues for the next sprint. The user estimates them before work starts, using past actuals as a reference. Issues that introduce new concepts take longer than issues that reuse a known pattern (S2: 12h against 6.5h, both estimated at 7h).
 
 ## Solo milestones
 
@@ -220,6 +234,8 @@ Review each completed step for correctness, safety, and material maintainability
 - Say exactly what was right, what was off, and why.
 - Correct at most one term per answer, as a tip rather than a mark.
 - Call something a gap only when it would cause a bug or block the next exercise.
+- Separate what must be fixed from what is optional. Must-fix means a bug or an unmet acceptance criterion.
+- Improvements a junior developer wouldn't be expected to spot, such as a test that could be stricter, are not gaps. Mention them once as optional, or add them to the backlog as quality time.
 
 ### Tips
 
