@@ -20,9 +20,9 @@ OpsPortal is a project-based curriculum. Each phase delivers working software an
 | S6–S7 | Feb 9 – Mar 7 | 4. Extract the Applications service |
 | S8–S9 | Mar 9 – Apr 4 | 5. Write-back over messaging |
 | S10–S11 | Apr 6 – May 2 | 6. Ship |
-| S12 | May 4 – May 16 | Buffer |
+| S12 | May 4 – May 16 | 7. Buffer |
 
-S2 and S3 span the holidays and carry less scope.
+S2 and S3 span the holidays and carry less scope. S3 is a light sprint: Web conventions and #9 only.
 
 ## 0. Restart
 
@@ -43,32 +43,35 @@ Get back to a working environment, measure where things stand, and put tracking 
 Bring the SPA up to what the API already supports.
 
 - Add an Applications view and application selection on create ([#10](https://github.com/ingenite/ops-portal/issues/10)). Done in S2.
+- Set naming and formatting conventions for the Web project, then refactor to match ([#33](https://github.com/ingenite/ops-portal/issues/33)). Planned for S3.
 - Make controls reflect Reader and Admin permissions ([#9](https://github.com/ingenite/ops-portal/issues/9)). Planned for S3.
-- Add client-side routing as the views grow.
-- Review usability, accessibility, and responsive layout ([#11](https://github.com/ingenite/ops-portal/issues/11)) using hand-written CSS; no component library yet.
 
-**Done when:** the Applications view shows stored records with their last sync time, work items can be created with an application, Reader sessions show no mutation controls, layouts work at phone width and by keyboard alone, and component tests cover the new views.
+**Done when:** the Applications view shows stored records with their last sync time, work items can be created with an application, Reader sessions show no mutation controls, the Web project follows written conventions, and component tests cover the new views.
 
-**Skills:** client-side routing, CSS layout, accessibility, forms, TypeScript.
+**Skills:** naming and refactoring, forms, TypeScript.
 **Solo milestone:** [#9](https://github.com/ingenite/ops-portal/issues/9).
 
 ## 2. Data and reporting
 
-Close the provider read gap and write a report that answers a real question.
+Close the provider read gap and write a report that answers a real question. This phase also picks up routing from phase 1.
 
+- Add client-side routing ([#34](https://github.com/ingenite/ops-portal/issues/34)).
+- Study client-side caching after routing, and decide whether to adopt a library ([#35](https://github.com/ingenite/ops-portal/issues/35)). The shared `LoadState<T>` ([#29](https://github.com/ingenite/ops-portal/issues/29)) waits for that decision.
+- Evaluate .NET 11 features, such as C# 15 union types ([#36](https://github.com/ingenite/ops-portal/issues/36)).
 - Follow provider pagination during import.
 - Add a local synthetic-data provider mode ([#7](https://github.com/ingenite/ops-portal/issues/7)). Later phases and the public demo depend on it.
 - Add one report, such as work item status by application, and justify any index with a query plan.
 
-**Done when:** imports read every provider page, the app runs end to end without Atlassian credentials, and the new report has API and component tests.
+**Done when:** each view has its own URL, imports read every provider page, the app runs end to end without Atlassian credentials, and the new report has API and component tests.
 
-**Skills:** HTTP pagination, LINQ projections, indexes and query plans.
+**Skills:** client-side routing, caching concepts, HTTP pagination, LINQ projections, indexes and query plans.
 **Solo milestone:** the new report, end to end.
 
 ## 3. Modular monolith
 
 Draw service boundaries inside one process before splitting into separate processes.
 
+- Set naming conventions for the API project before moving code ([#37](https://github.com/ingenite/ops-portal/issues/37)).
 - Write ADR 0002: the motivation (learning service design), the chosen seam, data ownership, and what the split costs.
 - Separate Work Items and Applications into modules that interact only through defined interfaces.
 - Replace the cross-module foreign key with a reference by ID, validated through the Applications module.
@@ -122,6 +125,16 @@ Run a tagged release somewhere other people can reach it.
 
 **Skills:** containers, deployment, observability, release management.
 
+## 7. Buffer
+
+Absorb slipped work, then finish the interface.
+
+- Review usability, accessibility, and responsive layout ([#11](https://github.com/ingenite/ops-portal/issues/11)) using hand-written CSS; no component library yet.
+
+**Done when:** layouts work at phone width and by keyboard alone.
+
+**Skills:** CSS layout, accessibility.
+
 ## Target architecture
 
 ```mermaid
@@ -167,6 +180,13 @@ Proposals are welcome at any time.
 3. Accepting a proposal into a phase either moves dates or displaces other scope; say which. The buffer absorbs up to one sprint.
 4. Change dates only at a retro, and record the change below.
 
+## Quality time
+
+Optional improvements for sprints with spare capacity, labeled `quality-time`.
+
+- Test that work items can be created when applications fail to load ([#32](https://github.com/ingenite/ops-portal/issues/32)).
+- Make the linked application name test stricter ([#38](https://github.com/ingenite/ops-portal/issues/38)).
+
 ## Later topics
 
 - Configurable Atlassian attribute mappings ([#6](https://github.com/ingenite/ops-portal/issues/6)).
@@ -183,4 +203,4 @@ Use personal development environments and fake data. Employer systems, data, cre
 |---|---|
 | 2026-11-25 | Rewrote as a dated curriculum; added the microservices phases |
 | 2026-12-06 | Remove PowerShell tasks as an objective of the project |
-| 2026-12-26 | Marked #10 done in S2; planned #9 for S3 |
+| 2026-12-26 | S2 retro: marked #10 done; made S3 a light sprint with #33 and #9; moved routing to S4 and #11 to the S12 buffer; added caching, .NET 11, and API naming |
