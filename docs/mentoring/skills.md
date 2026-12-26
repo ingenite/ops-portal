@@ -71,23 +71,23 @@ A level moves only with evidence: a commit, an issue, or a checkpoint from a dat
 | Skill | Level | Evidence | Notes |
 |---|---|---|---|
 | JavaScript fundamentals | guided | Eloquent JavaScript labs, 2026-12-03 baseline, 2026-12-13 baseline | Rejection skipping code after `await` correct; reasoned correctly about captured values. 2026-12-13: object spread and property override order gap |
-| TypeScript types and interfaces | guided | `models/`, 2026-12-13 baseline | String-literal union right; called `as` a cast, runtime erasure partial; `Partial<T>` gap |
-| Components and props | guided | `WorkItemsList`, report view, 2026-12-13 baseline | Callback prop right; call site and lifting state up partial; `key` and reconciliation partial |
-| State and updates (`useState`, updater functions) | exposed | `App.tsx`, 2026-12-03 baseline | Explained the concurrent-update race; "stale closure" was a new term. Lowered from guided by self-assessment |
-| Effects and component lifecycle | exposed | `App.tsx`, 2026-12-03 baseline | Effects, mount/unmount, cleanup, and StrictMode double-run unclear; parked for Frontend phase. Lowered from guided by self-assessment |
+| TypeScript types and interfaces | guided | `models/`, 2026-12-13 baseline, #27 step 1 (2026-12-15, solo H0), 75dfd58 (2026-12-17, guided H1) | String-literal union right; called `as` a cast, runtime erasure partial; `Partial<T>` gap. 2026-12-15: mapped `string?` → `string \| null` and Guid/DateTimeOffset → `string`; predicted a renamed C# property builds and reads `undefined` (right); tip: type erasure. 2026-12-17: discriminated union state with narrowing; reasoned about `unknown` in `catch` and `instanceof` narrowing. Pitch note (2026-12-17): the lesson example (`Announcements`) mirrored the exercise's shape, so the user recorded H1; second pitch problem of this kind. Rule: worked examples use a different shape than the exercise; Bulletproof React pilot starts next session |
+| Components and props | guided | `WorkItemsList`, report view, 2026-12-13 baseline, #27 step 2 (2026-12-15, solo H0), #28 step 2 (2026-12-23, guided) | Callback prop right; call site and lifting state up partial; `key` and reconciliation partial. 2026-12-15: view/table split with typed `rows` prop and `key={row.id}`, mostly following the report components; null placeholder via ternary, tip: `??` (nullish coalescing) also covers `undefined`. 2026-12-23: lifted the applications list into `App` and passed it down, closing the lifting-state-up gap; chose to pass the whole union as one prop instead of a list plus a status |
+| State and updates (`useState`, updater functions) | guided | `App.tsx`, 2026-12-03 baseline, #28 step 2 (2026-12-23, guided), 6f96cc9 (#28 step 3, 2026-12-24, guided H1) | Explained the concurrent-update race; "stale closure" was a new term. Lowered from guided by self-assessment. 2026-12-23: held the applications state in `App`; after review, replaced placeholder rows in the list with a loading/error/loaded union. Raised to guided (done with review feedback). 2026-12-24: derived the application label during render instead of storing joined rows |
+| Effects and component lifecycle | guided | `App.tsx`, 2026-12-03 baseline, #27 step 2 (2026-12-15, solo H0), 75dfd58 (2026-12-17, guided H1), 2026-12-17 warm-up, #28 step 2 (2026-12-23, guided) | Effects, mount/unmount, cleanup, and StrictMode double-run unclear; parked for Frontend phase. Lowered from guided by self-assessment. 2026-12-15: after the effects lesson, wrote a fetch effect with `ignore` cleanup; predicted the StrictMode double request (right). Level kept: user said the step was too easy, since about 90% could be borrowed from the existing report view. Pitch note: the next effects exercise should need a shape the codebase doesn't already have. 2026-12-17: `try`/`catch` inside an effect with the `ignore` guard; warm-up right on what `ignore` prevents after unmount. Raised to guided (done with hints). Pitch note (2026-12-17): the lesson example (`Announcements`) mirrored the exercise's shape, so the user recorded H1; second pitch problem of this kind. Rule: worked examples use a different shape than the exercise; Bulletproof React pilot starts next session. 2026-12-23: two independent loads in one effect, sharing one `ignore`. Right that cleanup marks late results as ignored; thought it also prevents refetching, corrected (`[]` limits the fetch, `ignore` only discards results) |
 | Forms and controlled inputs | guided | `CreateWorkItemForm`, 2026-12-13 warm-up | "Controlled input" term and behavior gap |
-| Fetching, loading, and error states | guided | `api/`, 2026-12-03 baseline | Couldn't trace a failed create to the form's alert from memory |
-| Vitest and Testing Library | guided | Component tests, 2026-12-08 warm-up | `getByRole` vs `getByTestId` gap |
+| Fetching, loading, and error states | guided | `api/`, 2026-12-03 baseline, #27 step 1 (2026-12-15, solo H0), 75dfd58, fdd8a34 (2026-12-17, guided H1), 6f96cc9 (#28 step 3, 2026-12-24, guided H1) | Couldn't trace a failed create to the form's alert from memory. 2026-12-15: wrote `getApplications()` following the existing client pattern. 2026-12-17: loading, error, and empty states kept distinct; traced a rejected promise through `catch` to the alert (Predict "Unknown error", right), closing the 12-03 tracing gap. Tip: the fallback lives in the component's `catch`, not the client. 2026-12-24: separate labels for no link, loading, failed, and no match; the first version mixed up "no link" with the others, fixed after review |
+| Vitest and Testing Library | guided | Component tests, 2026-12-08 warm-up, fdd8a34 (2026-12-17, guided H1), a2762ca (#28 step 1, 2026-12-23, guided), #28 step 2 (2026-12-23, guided), 6f96cc9 (#28 step 3, 2026-12-24, guided H1) | `getByRole` vs `getByTestId` gap. 2026-12-17: mocked resolve, reject, and empty results with `vi.mocked`; waited with `findBy*`; used `findByText` for role-less text. Tip: `await expect` only with `.resolves`/`.rejects`. 2026-12-23: queried a labeled `combobox` by name and used `selectOptions`. Predicted that removing `role="combobox"` breaks `getByRole` (off); implicit roles were new. 2026-12-24: matched rows by full accessible name; the no-link test catches a deliberate break. Optional improvement, moved to quality time at the S2 retro: a stricter name test. Mocking a default export was taught but not practiced |
 | SPA authentication (keycloak-js) | guided | f80638e, 2026-12-03 baseline | Redirect and auth gate right; `updateToken` refresh right (401 named after prompting) |
 | Dev server proxy and same-origin | exposed | 2026-12-03 baseline | Knew the Vite proxy; CORS implication was new, understood after brief |
-| Client-side routing | — | | Frontend phase |
+| Client-side routing | — | | S4 (#34) |
 
 ## HTML and CSS
 
 | Skill | Level | Evidence | Notes |
 |---|---|---|---|
 | Semantic HTML | guided | Report table | |
-| CSS layout (flexbox, grid) | — | | Frontend phase |
+| CSS layout (flexbox, grid) | — | | S12 buffer (#11) |
 | Accessibility basics | exposed | Issue labels | |
 
 ## Delivery and tooling
@@ -107,6 +107,6 @@ A level moves only with evidence: a commit, an issue, or a checkpoint from a dat
 |---|---|---|---|
 | Layer boundaries (BFF) | guided | ADR 0001 | |
 | Writing ADRs | exposed | ADR 0001 | |
-| Estimating work | — | | Starts in restart sprint |
+| Estimating work | exposed | #27 and #28 (S2) | Both estimated at 7h; actuals 6.5h and 12h. First estimates, made without a reference; #28 introduced several new concepts. Use these actuals as the baseline |
 | Messaging, retries, idempotency | — | | Write-back phase |
 | Service decomposition and data ownership | — | | Microservices phase |
