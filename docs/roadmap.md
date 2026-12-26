@@ -42,8 +42,8 @@ Get back to a working environment, measure where things stand, and put tracking 
 
 Bring the SPA up to what the API already supports.
 
-- Add an Applications view and application selection on create ([#10](https://github.com/ingenite/ops-portal/issues/10)).
-- Make controls reflect Reader and Admin permissions ([#9](https://github.com/ingenite/ops-portal/issues/9)).
+- Add an Applications view and application selection on create ([#10](https://github.com/ingenite/ops-portal/issues/10)). Done in S2.
+- Make controls reflect Reader and Admin permissions ([#9](https://github.com/ingenite/ops-portal/issues/9)). Planned for S3.
 - Add client-side routing as the views grow.
 - Review usability, accessibility, and responsive layout ([#11](https://github.com/ingenite/ops-portal/issues/11)) using hand-written CSS; no component library yet.
 
@@ -183,3 +183,4 @@ Use personal development environments and fake data. Employer systems, data, cre
 |---|---|
 | 2026-11-25 | Rewrote as a dated curriculum; added the microservices phases |
 | 2026-12-06 | Remove PowerShell tasks as an objective of the project |
+| 2026-12-26 | Marked #10 done in S2; planned #9 for S3 |
