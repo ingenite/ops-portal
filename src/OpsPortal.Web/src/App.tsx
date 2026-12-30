@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type { WorkItem, WorkItemStatus } from "./models/WorkItem";
-import type { ApplicationOptionState } from "./models/ApplicationListRow";
+import type { ApplicationsState } from "./models/ApplicationListRow";
 import { getApplications } from "./api/applicationsApi";
 import {
   getWorkItems,
@@ -16,9 +16,11 @@ import { ApplicationsListView } from "./components/ApplicationsListView";
 
 function App() {
   const [workItems, setWorkItems] = useState<WorkItem[]>([]);
-  const [appOptState, setAppOptState] = useState<ApplicationOptionState>({
-    status: "loading",
-  });
+  const [applicationsState, setApplicationsState] = useState<ApplicationsState>(
+    {
+      status: "loading",
+    },
+  );
   const [isLoading, setIsLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [activeView, setActiveView] = useState<
@@ -57,10 +59,10 @@ function App() {
       try {
         const applicationsList = await getApplications();
         if (!ignore)
-          setAppOptState({ status: "loaded", items: applicationsList });
+          setApplicationsState({ status: "loaded", items: applicationsList });
       } catch {
         if (!ignore) {
-          setAppOptState({ status: "error" });
+          setApplicationsState({ status: "error" });
         }
       }
     }
@@ -168,7 +170,7 @@ function App() {
                 <h3>Create New Work Item</h3>
                 <CreateWorkItemForm
                   onCreate={handleCreateWorkItem}
-                  applicationOptionsState={appOptState}
+                  applicationsState={applicationsState}
                 />
               </section>
 
@@ -176,7 +178,7 @@ function App() {
                 <p>No work items found.</p>
               ) : (
                 <WorkItemsList
-                  appOptState={appOptState}
+                  applicationsState={applicationsState}
                   workItems={workItems}
                   onDelete={handleDeleteWorkItem}
                   onStatusChange={handleStatusChange}

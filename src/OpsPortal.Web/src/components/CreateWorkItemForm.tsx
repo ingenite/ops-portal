@@ -1,14 +1,14 @@
 import { useState } from "react";
-import type { ApplicationOptionState } from "../models/ApplicationListRow";
+import type { ApplicationsState } from "../models/ApplicationListRow";
 
 type CreateWorkItemFormProps = {
   onCreate: (title: string, applicationId: string | null) => Promise<void>;
-  applicationOptionsState: ApplicationOptionState;
+  applicationsState: ApplicationsState;
 };
 
 export function CreateWorkItemForm({
   onCreate,
-  applicationOptionsState,
+  applicationsState,
 }: CreateWorkItemFormProps) {
   const [title, setTitle] = useState("");
   const [applicationId, setApplicationId] = useState("");
@@ -43,11 +43,11 @@ export function CreateWorkItemForm({
 
   let defaultOption = { message: "", disabled: true };
 
-  if (applicationOptionsState.status === "loading")
+  if (applicationsState.status === "loading")
     defaultOption.message = "Loading Applications...";
-  else if (applicationOptionsState.status === "error")
+  else if (applicationsState.status === "error")
     defaultOption.message = "Failed to Load Applications";
-  else if (applicationOptionsState.items.length === 0)
+  else if (applicationsState.items.length === 0)
     defaultOption.message = "No Applications found";
   else {
     defaultOption.message = "(No linked application)";
@@ -76,8 +76,8 @@ export function CreateWorkItemForm({
             <option key="none" value="" disabled={defaultOption.disabled}>
               {defaultOption.message}
             </option>
-            {applicationOptionsState.status === "loaded"
-              ? applicationOptionsState.items.map(
+            {applicationsState.status === "loaded"
+              ? applicationsState.items.map(
                   ({ name: displayName, id: appId }) => (
                     <option key={appId} value={appId}>
                       {displayName}

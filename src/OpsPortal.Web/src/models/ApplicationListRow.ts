@@ -10,7 +10,7 @@ export type ApplicationListRow = {
 
 export type ApplicationOption = Pick<ApplicationListRow, "name" | "id">;
 
-export type ApplicationOptionState =
+export type ApplicationsState =
   | { status: "loading" }
   | { status: "error" }
   | { status: "loaded"; items: ApplicationOption[] };
