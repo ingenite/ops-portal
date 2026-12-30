@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { WorkItemsList } from "./WorkItemsList";
 import { createWorkItem } from "../test/factories/workItem";
 import type { ApplicationOptionState } from "../models/ApplicationListRow";
-import { fakeApplications } from "../test/factories/applicationlistrow";
+import { fakeApplications } from "../test/factories/applicationListRow";
 
 afterEach(() => {
   cleanup();

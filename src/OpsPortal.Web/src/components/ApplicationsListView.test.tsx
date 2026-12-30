@@ -1,6 +1,6 @@
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { fakeApplications } from "../test/factories/applicationlistrow";
+import { fakeApplications } from "../test/factories/applicationListRow";
 import { ApplicationsListView } from "./ApplicationsListView";
 import { getApplications } from "../api/applicationsApi";
 
