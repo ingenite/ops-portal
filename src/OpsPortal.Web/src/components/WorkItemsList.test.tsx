@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { WorkItemsList } from "./WorkItemsList";
 import { createWorkItem } from "../test/factories/workItem";
-import type { ApplicationOptionState } from "../models/ApplicationListRow";
+import type { ApplicationsState } from "../models/ApplicationListRow";
 import { fakeApplications } from "../test/factories/applicationListRow";
 
 afterEach(() => {
@@ -13,7 +13,10 @@ afterEach(() => {
 describe("WorkItemsList", () => {
   it("calls onDelete with the work item's id when Delete is clicked", async () => {
     const user = userEvent.setup();
-    const appOptState: ApplicationOptionState = { status: "loaded", items: [] };
+    const applicationsState: ApplicationsState = {
+      status: "loaded",
+      items: [],
+    };
     const workItem = createWorkItem();
 
     const onDelete = vi.fn().mockResolvedValue(undefined);
@@ -21,7 +24,7 @@ describe("WorkItemsList", () => {
 
     render(
       <WorkItemsList
-        appOptState={appOptState}
+        applicationsState={applicationsState}
         workItems={[workItem]}
         onDelete={onDelete}
         onStatusChange={onStatusChange}
@@ -38,7 +41,10 @@ describe("WorkItemsList", () => {
 
   it("calls onStatusChange with the work item's id and selected status", async () => {
     const user = userEvent.setup();
-    const appOptState: ApplicationOptionState = { status: "loaded", items: [] };
+    const applicationsState: ApplicationsState = {
+      status: "loaded",
+      items: [],
+    };
     const workItem = createWorkItem();
 
     const onDelete = vi.fn().mockResolvedValue(undefined);
@@ -46,7 +52,7 @@ describe("WorkItemsList", () => {
 
     render(
       <WorkItemsList
-        appOptState={appOptState}
+        applicationsState={applicationsState}
         workItems={[workItem]}
         onDelete={onDelete}
         onStatusChange={onStatusChange}
@@ -63,18 +69,18 @@ describe("WorkItemsList", () => {
   });
 
   it("linked item with applications loaded: shows the name", async () => {
-    const appOptState: ApplicationOptionState = {
+    const applicationsState: ApplicationsState = {
       status: "loaded",
       items: fakeApplications,
     };
     const workItem = createWorkItem();
-    const appName = appOptState.items.find(
+    const appName = applicationsState.items.find(
       (app) => app.id === workItem.applicationId,
     )?.name;
 
     render(
       <WorkItemsList
-        appOptState={appOptState}
+        applicationsState={applicationsState}
         workItems={[workItem]}
         onDelete={async () => {}}
         onStatusChange={async () => {}}
@@ -91,14 +97,14 @@ describe("WorkItemsList", () => {
   });
 
   it("linked item fetch failed: shows the failure label", async () => {
-    const appOptState: ApplicationOptionState = {
+    const applicationsState: ApplicationsState = {
       status: "error",
     };
     const workItem = createWorkItem();
 
     render(
       <WorkItemsList
-        appOptState={appOptState}
+        applicationsState={applicationsState}
         workItems={[workItem]}
         onDelete={async () => {}}
         onStatusChange={async () => {}}
@@ -115,7 +121,7 @@ describe("WorkItemsList", () => {
   });
 
   it("Item with no link: shows No linked Application", async () => {
-    const appOptState: ApplicationOptionState = {
+    const applicationsState: ApplicationsState = {
       status: "loaded",
       items: fakeApplications,
     };
@@ -124,7 +130,7 @@ describe("WorkItemsList", () => {
 
     render(
       <WorkItemsList
-        appOptState={appOptState}
+        applicationsState={applicationsState}
         workItems={[workItem]}
         onDelete={async () => {}}
         onStatusChange={async () => {}}

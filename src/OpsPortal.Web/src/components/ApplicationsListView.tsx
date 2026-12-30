@@ -3,15 +3,16 @@ import type { ApplicationListRow } from "../models/ApplicationListRow";
 import { getApplications } from "../api/applicationsApi";
 import { ApplicationsList } from "./ApplicationsList";
 
-type ApplicationListState =
+type ApplicationsListState =
   | { status: "loading" }
   | { status: "error"; message: string }
   | { status: "loaded"; items: ApplicationListRow[] };
 
 export function ApplicationsListView() {
-  const [state, setState] = useState<ApplicationListState>({
-    status: "loading",
-  });
+  const [applicationsListState, setApplicationsListState] =
+    useState<ApplicationsListState>({
+      status: "loading",
+    });
 
   useEffect(() => {
     let ignore = false;
@@ -19,10 +20,10 @@ export function ApplicationsListView() {
     async function loadApplicationListView() {
       try {
         const items = await getApplications();
-        if (!ignore) setState({ status: "loaded", items });
+        if (!ignore) setApplicationsListState({ status: "loaded", items });
       } catch (error: unknown) {
         if (!ignore) {
-          setState({
+          setApplicationsListState({
             status: "error",
             message: error instanceof Error ? error.message : "Unknown error",
           });
@@ -38,13 +39,13 @@ export function ApplicationsListView() {
   }, []);
 
   let content: ReactNode;
-  if (state.status === "loading")
+  if (applicationsListState.status === "loading")
     content = <p role="status">Loading Applications</p>;
-  else if (state.status === "error")
-    content = <p role="alert">{state.message}</p>;
-  else if (state.items.length === 0)
+  else if (applicationsListState.status === "error")
+    content = <p role="alert">{applicationsListState.message}</p>;
+  else if (applicationsListState.items.length === 0)
     content = <p>No Applications to display.</p>;
-  else content = <ApplicationsList rows={state.items} />;
+  else content = <ApplicationsList rows={applicationsListState.items} />;
 
   return (
     <section>

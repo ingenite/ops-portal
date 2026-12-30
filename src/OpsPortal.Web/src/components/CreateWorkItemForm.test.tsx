@@ -14,7 +14,7 @@ describe("CreateWorkItemForm", () => {
     render(
       <CreateWorkItemForm
         onCreate={async () => {}}
-        applicationOptionsState={{ status: "loading" }}
+        applicationsState={{ status: "loading" }}
       />,
     );
 
@@ -33,7 +33,7 @@ describe("CreateWorkItemForm", () => {
     render(
       <CreateWorkItemForm
         onCreate={onCreate}
-        applicationOptionsState={{ status: "loaded", items: [] }}
+        applicationsState={{ status: "loaded", items: [] }}
       />,
     );
 
@@ -53,7 +53,7 @@ describe("CreateWorkItemForm", () => {
     render(
       <CreateWorkItemForm
         onCreate={onCreate}
-        applicationOptionsState={{ status: "loading" }}
+        applicationsState={{ status: "loading" }}
       />,
     );
 
@@ -72,7 +72,7 @@ describe("CreateWorkItemForm", () => {
     render(
       <CreateWorkItemForm
         onCreate={onCreate}
-        applicationOptionsState={{
+        applicationsState={{
           status: "loaded",
           items: [
             { name: "Test App", id: "A60B43F0-BD7A-40C3-8191-251137DB79D8" },
@@ -104,7 +104,7 @@ describe("CreateWorkItemForm", () => {
     render(
       <CreateWorkItemForm
         onCreate={onCreate}
-        applicationOptionsState={{
+        applicationsState={{
           status: "loaded",
           items: [
             { name: "Test App", id: "A60B43F0-BD7A-40C3-8191-251137DB79D8" },
