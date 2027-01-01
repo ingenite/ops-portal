@@ -21,7 +21,6 @@ describe("CreateWorkItemForm", () => {
     expect(
       screen.getByRole("textbox", { name: "New WorkItem Title:" }),
     ).toBeInstanceOf(HTMLInputElement);
-
     expect(screen.getByRole("button", { name: "Create" })).toBeInstanceOf(
       HTMLButtonElement,
     );
@@ -29,7 +28,6 @@ describe("CreateWorkItemForm", () => {
 
   it("calls onCreate with a trimmed title on submit", async () => {
     const user = userEvent.setup();
-
     render(
       <CreateWorkItemForm
         onCreate={onCreate}
@@ -49,7 +47,6 @@ describe("CreateWorkItemForm", () => {
 
   it("does not call onCreate when the submitted title contains only whitespace", async () => {
     const user = userEvent.setup();
-
     render(
       <CreateWorkItemForm
         onCreate={onCreate}
@@ -68,7 +65,6 @@ describe("CreateWorkItemForm", () => {
 
   it("creates new item with associated application", async () => {
     const user = userEvent.setup();
-
     render(
       <CreateWorkItemForm
         onCreate={onCreate}
@@ -100,7 +96,6 @@ describe("CreateWorkItemForm", () => {
 
   it("creates new item without applicationId", async () => {
     const user = userEvent.setup();
-
     render(
       <CreateWorkItemForm
         onCreate={onCreate}
