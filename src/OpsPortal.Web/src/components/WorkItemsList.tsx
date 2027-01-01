@@ -1,6 +1,6 @@
 import { useState } from "react";
-import type { WorkItem, WorkItemStatus } from "../models/WorkItem";
 import type { ApplicationsState } from "../models/ApplicationListRow";
+import type { WorkItem, WorkItemStatus } from "../models/WorkItem";
 
 type WorkItemsListProps = {
   applicationsState: ApplicationsState;

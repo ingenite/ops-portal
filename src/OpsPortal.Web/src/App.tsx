@@ -1,18 +1,18 @@
 import { useEffect, useState } from "react";
-import type { WorkItem, WorkItemStatus } from "./models/WorkItem";
-import type { ApplicationsState } from "./models/ApplicationListRow";
 import { getApplications } from "./api/applicationsApi";
 import {
-  getWorkItems,
   createWorkItem,
   deleteWorkItem,
+  getWorkItems,
   updateWorkItem,
 } from "./api/workItemsApi";
-import { WorkItemsList } from "./components/WorkItemsList";
-import { CreateWorkItemForm } from "./components/CreateWorkItemForm";
-import { WorkItemsByStatusReportView } from "./components/WorkItemsByStatusReportView";
 import keycloak from "./auth/keycloak";
 import { ApplicationsListView } from "./components/ApplicationsListView";
+import { CreateWorkItemForm } from "./components/CreateWorkItemForm";
+import { WorkItemsByStatusReportView } from "./components/WorkItemsByStatusReportView";
+import { WorkItemsList } from "./components/WorkItemsList";
+import type { ApplicationsState } from "./models/ApplicationListRow";
+import type { WorkItem, WorkItemStatus } from "./models/WorkItem";
 
 function App() {
   const [workItems, setWorkItems] = useState<WorkItem[]>([]);
