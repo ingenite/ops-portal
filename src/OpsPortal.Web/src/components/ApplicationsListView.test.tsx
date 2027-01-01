@@ -53,7 +53,7 @@ describe("ApplicationsListView", () => {
     expect(screen.queryByRole("status")).toBeNull();
   });
 
-  it("empty state displays no applications message", async () => {
+  it("displays no applications message when passed an empty collection", async () => {
     vi.mocked(getApplications).mockResolvedValue([]);
 
     render(<ApplicationsListView />);

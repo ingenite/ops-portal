@@ -68,7 +68,7 @@ describe("WorkItemsList", () => {
     expect(onStatusChange).toHaveBeenCalledTimes(1);
   });
 
-  it("linked item with applications loaded: shows the name", async () => {
+  it("loads applications with linked item and shows the name", async () => {
     const applicationsState: ApplicationsState = {
       status: "loaded",
       items: fakeApplications,
@@ -96,7 +96,7 @@ describe("WorkItemsList", () => {
     ).toBeTruthy();
   });
 
-  it("linked item fetch failed: shows the failure label", async () => {
+  it("shows failure label if linked item fetch failed", async () => {
     const applicationsState: ApplicationsState = {
       status: "error",
     };
@@ -120,7 +120,7 @@ describe("WorkItemsList", () => {
     ).toBeTruthy();
   });
 
-  it("Item with no link: shows No linked Application", async () => {
+  it("shows No linked Application if item has no link:", async () => {
     const applicationsState: ApplicationsState = {
       status: "loaded",
       items: fakeApplications,
