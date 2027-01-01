@@ -1,10 +1,9 @@
+import keycloak from "../auth/keycloak";
 import type {
-  WorkItem,
   CreateWorkItemRequest,
   UpdateWorkItemStatusRequest,
+  WorkItem,
 } from "../models/WorkItem";
-
-import keycloak from "../auth/keycloak";
 
 export async function getWorkItems(): Promise<WorkItem[]> {
   await keycloak.updateToken();

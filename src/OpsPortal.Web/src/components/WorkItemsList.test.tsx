@@ -1,10 +1,10 @@
 import { cleanup, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { WorkItemsList } from "./WorkItemsList";
-import { createWorkItem } from "../test/factories/workItem";
 import type { ApplicationsState } from "../models/ApplicationListRow";
 import { fakeApplications } from "../test/factories/applicationListRow";
+import { createWorkItem } from "../test/factories/workItem";
+import { WorkItemsList } from "./WorkItemsList";
 
 afterEach(() => {
   cleanup();

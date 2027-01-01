@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
-import type { ApplicationListRow } from "../models/ApplicationListRow";
 import { getApplications } from "../api/applicationsApi";
+import type { ApplicationListRow } from "../models/ApplicationListRow";
 
 type ApplicationsListProps = {
   items: ApplicationListRow[];

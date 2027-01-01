@@ -1,6 +1,5 @@
-import type { ApplicationListRow } from "../models/ApplicationListRow";
-
 import keycloak from "../auth/keycloak";
+import type { ApplicationListRow } from "../models/ApplicationListRow";
 
 export async function getApplications(): Promise<ApplicationListRow[]> {
   await keycloak.updateToken();
