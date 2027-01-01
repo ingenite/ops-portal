@@ -92,10 +92,10 @@ export function WorkItemsList({
                 <td>
                   <select
                     value={workItem.status}
-                    onChange={(event) =>
+                    onChange={(e) =>
                       void handleStatusUpdate(
                         workItem.id,
-                        event.currentTarget.value as WorkItemStatus,
+                        e.currentTarget.value as WorkItemStatus,
                       )
                     }
                     disabled={updatingStatusId !== null}

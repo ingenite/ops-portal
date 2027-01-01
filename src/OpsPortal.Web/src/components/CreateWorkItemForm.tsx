@@ -15,8 +15,8 @@ export function CreateWorkItemForm({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  async function handleSubmit(event: React.SyntheticEvent) {
-    event.preventDefault();
+  async function handleSubmit(e: React.SyntheticEvent) {
+    e.preventDefault();
 
     const trimmedTitle = title.trim();
     if (!trimmedTitle) {

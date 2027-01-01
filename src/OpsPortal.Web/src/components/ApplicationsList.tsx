@@ -1,10 +1,10 @@
 import type { ApplicationListRow } from "../models/ApplicationListRow";
 
 type ApplicationsListProps = {
-  rows: ApplicationListRow[];
+  items: ApplicationListRow[];
 };
 
-export function ApplicationsList({ rows }: ApplicationsListProps) {
+export function ApplicationsList({ items }: ApplicationsListProps) {
   return (
     <div className="table-container">
       <table className="data-table">
@@ -20,13 +20,13 @@ export function ApplicationsList({ rows }: ApplicationsListProps) {
           </tr>
         </thead>
         <tbody>
-          {rows.map((row) => (
-            <tr key={row.id}>
-              <td>{row.name}</td>
-              <td>{row.key}</td>
-              <td>{row.deploymentMethod ?? "Unspecified"}</td>
-              <td>{row.status ?? "Unspecified"}</td>
-              <td>{new Date(row.lastSyncedAtUtc).toLocaleString()}</td>
+          {items.map((item) => (
+            <tr key={item.id}>
+              <td>{item.name}</td>
+              <td>{item.key}</td>
+              <td>{item.deploymentMethod ?? "Unspecified"}</td>
+              <td>{item.status ?? "Unspecified"}</td>
+              <td>{new Date(item.lastSyncedAtUtc).toLocaleString()}</td>
             </tr>
           ))}
         </tbody>

@@ -45,7 +45,7 @@ export function ApplicationsListView() {
     content = <p role="alert">{applicationsListState.message}</p>;
   else if (applicationsListState.items.length === 0)
     content = <p>No Applications to display.</p>;
-  else content = <ApplicationsList rows={applicationsListState.items} />;
+  else content = <ApplicationsList items={applicationsListState.items} />;
 
   return (
     <section>
