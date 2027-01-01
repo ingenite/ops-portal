@@ -18,10 +18,8 @@ describe("WorkItemsList", () => {
       items: [],
     };
     const workItem = createWorkItem();
-
     const onDelete = vi.fn().mockResolvedValue(undefined);
     const onStatusChange = vi.fn().mockResolvedValue(undefined);
-
     render(
       <WorkItemsList
         applicationsState={applicationsState}
@@ -46,10 +44,8 @@ describe("WorkItemsList", () => {
       items: [],
     };
     const workItem = createWorkItem();
-
     const onDelete = vi.fn().mockResolvedValue(undefined);
     const onStatusChange = vi.fn().mockResolvedValue(undefined);
-
     render(
       <WorkItemsList
         applicationsState={applicationsState}
@@ -77,7 +73,6 @@ describe("WorkItemsList", () => {
     const appName = applicationsState.items.find(
       (app) => app.id === workItem.applicationId,
     )?.name;
-
     render(
       <WorkItemsList
         applicationsState={applicationsState}
@@ -101,7 +96,6 @@ describe("WorkItemsList", () => {
       status: "error",
     };
     const workItem = createWorkItem();
-
     render(
       <WorkItemsList
         applicationsState={applicationsState}
@@ -127,7 +121,6 @@ describe("WorkItemsList", () => {
     };
     let workItem = createWorkItem();
     workItem.applicationId = null;
-
     render(
       <WorkItemsList
         applicationsState={applicationsState}

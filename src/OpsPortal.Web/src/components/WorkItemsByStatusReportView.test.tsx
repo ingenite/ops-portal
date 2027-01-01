@@ -18,7 +18,6 @@ describe("WorkItemsByStatusReportView", () => {
       { status: "InProgress", count: 3 },
       { status: "Completed", count: 0 },
     ]);
-
     render(<WorkItemsByStatusReportView />);
 
     expect(screen.getByRole("status").textContent).toBe(
@@ -28,17 +27,13 @@ describe("WorkItemsByStatusReportView", () => {
     const table = await screen.findByRole("table", {
       name: "Work Items Status Report",
     });
-
     expect(within(table).getByRole("row", { name: "Open 2" })).toBeTruthy();
-
     expect(
       within(table).getByRole("row", { name: "InProgress 3" }),
     ).toBeTruthy();
-
     expect(
       within(table).getByRole("row", { name: "Completed 0" }),
     ).toBeTruthy();
-
     expect(screen.queryByRole("status")).toBeNull();
   });
 });
